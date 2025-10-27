@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de l'éditeur TinyMCE</title>
+    <script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .btn {
+            background-color: #007cba;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #005a87;
+        }
+        .preview {
+            margin-top: 20px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test de l'éditeur TinyMCE</h1>
+    
+    <form id="testForm">
+        <div class="form-group">
+            <label for="content">Contenu de l'article :</label>
+            <textarea id="content" name="content" class="tinymce">
+                <h2>Bienvenue dans l'éditeur de texte riche !</h2>
+                <p>Cet éditeur vous permet de :</p>
+                <ul>
+                    <li><strong>Mettre en forme</strong> votre texte</li>
+                    <li>Ajouter des <em>listes à puces</em></li>
+                    <li>Insérer des <a href="#">liens</a></li>
+                    <li>Et bien plus encore !</li>
+                </ul>
+                <blockquote>
+                    <p>Citation d'exemple pour tester l'éditeur.</p>
+                </blockquote>
+            </textarea>
+        </div>
+        
+        <button type="button" class="btn" onclick="previewContent()">Prévisualiser</button>
+        <button type="button" class="btn" onclick="getContent()">Récupérer le contenu</button>
+    </form>
+    
+    <div id="preview" class="preview" style="display: none;">
+        <h3>Prévisualisation :</h3>
+        <div id="previewContent"></div>
+    </div>
+    
+    <div id="rawContent" class="preview" style="display: none;">
+        <h3>Contenu HTML brut :</h3>
+        <pre id="rawContentText"></pre>
+    </div>
+
+    <script>
+        // Initialize TinyMCE
+        tinymce.init({
+            selector: 'textarea.tinymce',
+            height: 400,
+            menubar: false,
+            plugins: [
+                'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
+                'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
+                'insertdatetime', 'media', 'table', 'help', 'wordcount'
+            ],
+            toolbar: 'undo redo | blocks | ' +
+                'bold italic backcolor | alignleft aligncenter ' +
+                'alignright alignjustify | bullist numlist outdent indent | ' +
+                'removeformat | help',
+            content_style: 'body { font-family: -apple-system, BlinkMacSystemFont, San Francisco, Segoe UI, Roboto, Helvetica Neue, sans-serif; font-size: 14px; }',
+            language: 'fr_FR',
+            branding: false,
+            promotion: false,
+            setup: function (editor) {
+                editor.on('change', function () {
+                    editor.save();
+                });
+            }
+        });
+
+        function previewContent() {
+            const content = tinymce.get('content').getContent();
+            document.getElementById('previewContent').innerHTML = content;
+            document.getElementById('preview').style.display = 'block';
+        }
+
+        function getContent() {
+            const content = tinymce.get('content').getContent();
+            document.getElementById('rawContentText').textContent = content;
+            document.getElementById('rawContent').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

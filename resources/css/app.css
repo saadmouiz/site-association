@@ -1,0 +1,557 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* Base styles */
+@layer base {
+  html {
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-white text-gray-800;
+  }
+}
+
+/* Component styles */
+@layer components {
+  /* Button Components inspired by MDM */
+  .btn-primary {
+    @apply bg-red-600 hover:bg-red-700 text-white font-bold py-4 px-8 rounded-full transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg;
+  }
+  
+  .btn-secondary {
+    @apply bg-transparent hover:bg-gray-800 text-gray-800 hover:text-white font-bold py-4 px-8 border-2 border-gray-800 rounded-full transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg;
+  }
+  
+  .btn-outline {
+    @apply border-2 border-red-600 text-red-600 hover:bg-red-600 hover:text-white font-bold py-3 px-6 rounded-full transition-all duration-300;
+  }
+  
+  .btn-donate {
+    @apply bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-full transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg shadow-red-600/30;
+  }
+  
+  /* Card Components */
+  .card {
+    @apply bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100;
+  }
+  
+  .card-hover {
+    @apply transform hover:scale-105 hover:shadow-2xl transition-all duration-500 ease-out;
+  }
+  
+  .card-modern {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden;
+  }
+  
+  .card-modern:hover {
+    @apply shadow-lg;
+  }
+  
+  /* Text Components */
+  .heading-primary {
+    @apply text-4xl md:text-5xl font-bold text-gray-800 leading-tight;
+  }
+  
+  .heading-secondary {
+    @apply text-2xl md:text-3xl font-bold text-gray-800 leading-tight;
+  }
+  
+  .text-primary {
+    @apply text-red-600;
+  }
+  
+  .text-secondary {
+    @apply text-gray-600;
+  }
+  
+  /* MDM-style components */
+  .mdm-header {
+    @apply bg-white border-b-2 border-red-600 sticky top-0 z-50 shadow-lg;
+  }
+  
+  .mdm-header-top {
+    @apply bg-red-600 text-white py-2 text-center text-sm font-semibold;
+  }
+  
+  .mdm-logo {
+    @apply flex items-center gap-3;
+  }
+  
+  .mdm-logo-icon {
+    @apply w-12 h-12 bg-gradient-to-br from-red-600 to-red-700 rounded-full flex items-center justify-center text-white text-xl font-bold;
+  }
+  
+  .mdm-logo-text {
+    @apply text-2xl font-bold text-gray-800;
+  }
+  
+  .mdm-nav {
+    @apply flex gap-8 items-center;
+  }
+  
+  .mdm-nav a {
+    @apply text-gray-800 hover:text-red-600 font-semibold transition-colors relative;
+  }
+  
+  .mdm-nav a::after {
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-red-600 transition-all duration-300;
+    content: '';
+  }
+  
+  .mdm-nav a:hover::after {
+    @apply w-full;
+  }
+  
+  .mdm-hero {
+    @apply py-20 bg-gradient-to-br from-gray-50 to-gray-100 relative overflow-hidden;
+  }
+  
+  .mdm-hero::before {
+    content: '';
+    @apply absolute top-0 right-0 w-1/2 h-full opacity-10;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="%23e74c3c"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+  }
+  
+  .mdm-hero h1 {
+    @apply text-5xl md:text-6xl font-bold text-gray-800 leading-tight mb-6;
+  }
+  
+  .mdm-hero .highlight {
+    @apply text-red-600;
+  }
+  
+  .mdm-hero p {
+    @apply text-lg text-gray-600 mb-8 leading-relaxed;
+  }
+  
+  .mdm-mission {
+    @apply py-20 bg-white;
+  }
+  
+  .mdm-mission h2 {
+    @apply text-4xl md:text-5xl font-bold text-gray-800 text-center mb-8;
+  }
+  
+  .mdm-mission p {
+    @apply text-xl text-gray-600 text-center mb-16 max-w-4xl mx-auto leading-relaxed;
+  }
+  
+  .mdm-stats {
+    @apply grid grid-cols-2 md:grid-cols-4 gap-8 mt-16;
+  }
+  
+  .mdm-stat {
+    @apply bg-gray-50 rounded-2xl p-8 text-center hover:shadow-lg transition-all duration-300;
+  }
+  
+  .mdm-stat-number {
+    @apply text-4xl font-bold text-red-600 mb-2;
+  }
+  
+  .mdm-stat-label {
+    @apply text-gray-600 font-semibold;
+  }
+  
+  .mdm-actions {
+    @apply py-20 bg-gray-50;
+  }
+  
+  .mdm-actions h2 {
+    @apply text-4xl md:text-5xl font-bold text-gray-800 text-center mb-4;
+  }
+  
+  .mdm-actions-subtitle {
+    @apply text-lg text-gray-600 text-center mb-16;
+  }
+  
+  .mdm-actions-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8;
+  }
+  
+  .mdm-action-card {
+    @apply bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2;
+  }
+  
+  .mdm-action-icon {
+    @apply w-16 h-16 bg-gradient-to-br from-red-600 to-red-700 rounded-full flex items-center justify-center text-white text-2xl mb-6;
+  }
+  
+  .mdm-action-card h3 {
+    @apply text-2xl font-bold text-gray-800 mb-4;
+  }
+  
+  .mdm-action-card p {
+    @apply text-gray-600 mb-6 leading-relaxed;
+  }
+  
+  .mdm-action-link {
+    @apply text-red-600 font-semibold hover:text-red-700 transition-colors inline-flex items-center gap-2;
+  }
+  
+  .mdm-footer {
+    @apply bg-gray-800 text-white py-16;
+  }
+  
+  .mdm-footer-content {
+    @apply grid grid-cols-1 md:grid-cols-4 gap-12 mb-12;
+  }
+  
+  .mdm-footer-section h3 {
+    @apply text-xl font-bold text-red-400 mb-6;
+  }
+  
+  .mdm-footer-section ul {
+    @apply space-y-3;
+  }
+  
+  .mdm-footer-section ul li a {
+    @apply text-gray-300 hover:text-white transition-colors;
+  }
+  
+  .mdm-footer-bottom {
+    @apply border-t border-gray-700 pt-8 text-center text-gray-400;
+  }
+  
+  /* Glassmorphism Effect */
+  .glass {
+    @apply bg-white bg-opacity-20 backdrop-blur-lg border border-white border-opacity-30 rounded-xl shadow-xl;
+  }
+  
+  /* Section Titles */
+  .section-title {
+    @apply text-4xl md:text-5xl font-bold mb-6 leading-tight;
+  }
+  
+  .section-subtitle {
+    @apply text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed;
+  }
+  
+  /* Hover Effects */
+  .hover-lift {
+    @apply transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-2xl;
+  }
+  
+  .hover-glow {
+    @apply transition-all duration-300 hover:shadow-2xl hover:shadow-red-500/50;
+  }
+  
+  /* Background Patterns */
+  .bg-pattern-dots {
+    background-image: radial-gradient(circle, rgba(231, 76, 60, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  
+  .bg-pattern-grid {
+    background-image: 
+      linear-gradient(rgba(231, 76, 60, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(231, 76, 60, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  
+  /* Stats Counter */
+  .stat-card {
+    @apply bg-white p-8 rounded-xl shadow-lg border border-gray-100 transform hover:-translate-y-2 transition-all duration-500;
+  }
+  
+  /* Image Overlays */
+  .image-overlay {
+    @apply relative overflow-hidden group;
+  }
+  
+  .image-overlay img {
+    @apply transition-transform duration-700 ease-out group-hover:scale-110;
+  }
+  
+  .image-overlay::after {
+    @apply absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500;
+    content: '';
+  }
+}
+
+/* Utility classes */
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  .text-shadow-lg {
+    text-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+  
+  .backdrop-blur-xs {
+    backdrop-filter: blur(2px);
+  }
+  
+  /* Line clamp utilities */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  /* Animation delays */
+  .animation-delay-200 {
+    animation-delay: 0.2s;
+  }
+  
+  .animation-delay-400 {
+    animation-delay: 0.4s;
+  }
+  
+  .animation-delay-600 {
+    animation-delay: 0.6s;
+  }
+  
+  .animation-delay-800 {
+    animation-delay: 0.8s;
+  }
+}
+
+/* Custom Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Animation classes */
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.8s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.8s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.shimmer {
+  background: linear-gradient(to right, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Scroll Animations */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.scroll-animate.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-red-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-red-700;
+}
+
+/* Button hover effects */
+.btn-primary, .btn-secondary {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before, .btn-secondary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn-primary:hover::before, .btn-secondary:hover::before {
+  left: 100%;
+}
+
+/* Modern card styles */
+.modern-card {
+  @apply bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden transition-all duration-500;
+}
+
+.modern-card:hover {
+  @apply shadow-2xl transform -translate-y-2;
+}
+
+/* Gradient backgrounds */
+.bg-gradient-hero {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.bg-gradient-section {
+  background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+}
+
+/* Text gradients */
+.text-gradient {
+  @apply bg-gradient-to-r from-red-600 to-red-700 bg-clip-text text-transparent;
+}
+
+/* Border animations */
+.border-animated {
+  position: relative;
+  overflow: hidden;
+}
+
+.border-animated::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(231, 76, 60, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.border-animated:hover::before {
+  left: 100%;
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  .heading-primary {
+    @apply text-3xl;
+  }
+  
+  .heading-secondary {
+    @apply text-xl;
+  }
+  
+  .btn-primary, .btn-secondary {
+    @apply py-3 px-6 text-sm;
+  }
+  
+  .mdm-hero h1 {
+    @apply text-3xl;
+  }
+  
+  .mdm-mission h2 {
+    @apply text-3xl;
+  }
+  
+  .mdm-actions h2 {
+    @apply text-3xl;
+  }
+  
+  .mdm-stats {
+    @apply grid-cols-2 gap-4;
+  }
+  
+  .mdm-actions-grid {
+    @apply grid-cols-1;
+  }
+}
+
+@media (max-width: 480px) {
+  .mdm-hero h1 {
+    @apply text-2xl;
+  }
+  
+  .mdm-mission h2 {
+    @apply text-2xl;
+  }
+  
+  .mdm-actions h2 {
+    @apply text-2xl;
+  }
+  
+  .mdm-stats {
+    @apply grid-cols-1;
+  }
+}
